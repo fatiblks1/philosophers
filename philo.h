@@ -1,0 +1,64 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/02 18:51:46 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/07/14 17:49:31 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PHILO_H
+#define PHILO_H
+
+#include <stdio.h>
+#include <unistd.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <sys/time.h>
+
+typedef struct s_info
+{
+    int nb_philo;
+    int time_die;
+    int time_eat;
+    int time_sleep;
+    int nb_times_eat;
+    long long   start_time;
+    int someone_died;
+    struct s_philo  *philos;
+    pthread_mutex_t *forks;
+    pthread_mutex_t *print_lock;
+    pthread_mutex_t death_lock;
+}t_info;
+
+typedef struct s_allo
+{
+    void *p;
+    struct s_allo *next;
+}t_allo;
+
+typedef struct s_philo
+{
+    int id;
+    pthread_t   thread;
+    int meals_eaten;
+    long long   last_meal_time;
+    t_info *info;
+    pthread_mutex_t *left_fork;
+    pthread_mutex_t *right_fork;
+    struct s_philo  *next;
+}t_philo;
+
+int ft_atoi(char *nb);
+int is_digit(char c);
+void	*gar_coll(int size, int flag);
+long long now_time(void);
+t_philo *create_philo(t_info *info,int id);
+void append_philo(t_philo **list,t_philo *new);
+void print_error(char *s);
+
+#endif

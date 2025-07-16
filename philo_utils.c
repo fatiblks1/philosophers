@@ -1,0 +1,84 @@
+
+
+
+
+#include "philo.h"
+
+int ft_atoi(char *nb)
+{
+    int r;
+    int sign;
+    int i;
+
+    i = 0;
+    sign = 1;
+    r = 0;
+    while (nb[i] && (nb[i] == 32 || (nb[i] >= 9 && nb[i] <= 13)))
+        i++;
+    if(nb[i] && (nb[i] == '-' || nb[i] == '+'))
+    {
+        if(nb[i] == '-')
+            sign = -1;
+        i++;
+    }
+    while (nb[i] >= '0' && nb[i] <= '9')
+    {
+        r = r * 10 + (r + '0');
+        i++;
+    }
+    return(r * sign);
+}
+
+void print_error(char *s)
+{
+    printf("%s\n",s);
+    exit(1);
+}
+
+int is_digit(char c)
+{
+    if(c >= '0' && c <= '9')
+        return(1);
+    return(0);
+}
+
+long long now_time(void)
+{
+    struct timeval time;
+    long long r;
+
+    if(gettimeofday(&time,NULL) == -1)
+        print_error("gettimeoftheday failed");
+    r = time.tv_sec * 1000 + time.tv_sec / 1000;
+    return(r);
+}
+
+t_philo *create_philo(t_info *info,int id)
+{
+    t_philo *philo;
+
+    philo = gar_coll(sizeof(t_philo),1);
+    philo->id = id;
+    philo->last_meal_time = now_time();
+    philo->meals_eaten = 0;
+    philo->left_fork = NULL;
+    philo->right_fork = NULL;
+    philo->info = info;
+    philo->next = NULL;
+    return(philo);
+}
+
+void append_philo(t_philo **list,t_philo *new)
+{
+    t_philo *tmp;
+
+    if(!*list)
+    {
+        *list = new;
+        return ;
+    }
+    tmp = *list;
+    while(tmp->next)
+        tmp = tmp->next;
+    tmp->next = new;
+}
