@@ -100,7 +100,19 @@ void init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
 void create_joid_threads(t_info *info,t_philo *philos)
 {
     pthread_t *monitor;
-    
+    int i;
+    t_philo *tmp;
+
+    i = 0;
+    tmp = philos;
+    while(i < info->nb_philo)
+    {
+        if(pthread_create(&tmp->thread,NULL,philo_work,tmp) != 0)
+            print_error("Thread creation failed");
+        tmp = tmp->next;
+        i++;
+    }
+
 }
 
 int main(int argc,char **argv)
@@ -122,5 +134,4 @@ int main(int argc,char **argv)
         print_error("Mutex initialization failed");
     if(pthread_mutex_init(&info->print_lock,NULL) != 0)
         print_error("Mutex initialization failed");
-    
 }

@@ -60,5 +60,6 @@ long long now_time(void);
 t_philo *create_philo(t_info *info,int id);
 void append_philo(t_philo **list,t_philo *new);
 void print_error(char *s);
+void *philo_work(void *arg);
 
 #endif
