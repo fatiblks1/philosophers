@@ -112,7 +112,17 @@ void create_joid_threads(t_info *info,t_philo *philos)
         tmp = tmp->next;
         i++;
     }
-
+    if(pthread_create(&monitor,NULL,monito,tmp) != 0)
+            print_error("Thread creation failed");
+    pthread_join(monitor,NULL);
+    tmp = philos;
+    i = 0;
+    while (i < info->nb_philo)
+    {
+        pthread_join(tmp,NULL);
+        tmp = tmp->next;
+        i++;
+    }
 }
 
 int main(int argc,char **argv)
@@ -134,4 +144,8 @@ int main(int argc,char **argv)
         print_error("Mutex initialization failed");
     if(pthread_mutex_init(&info->print_lock,NULL) != 0)
         print_error("Mutex initialization failed");
+    create_joid_threads(info,philos);
+    //function to destroy all mutexex
+    gar_coll(0,0);
+    return(0);
 }
