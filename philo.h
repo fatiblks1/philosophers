@@ -22,11 +22,11 @@
 
 typedef struct s_info
 {
-    int nb_philo;
-    int time_die;
-    int time_eat;
-    int time_sleep;
-    int nb_times_eat;
+    long nb_philo;
+    long time_die;
+    long time_eat;
+    long time_sleep;
+    long nb_times_eat;
     long long   start_time;
     int someone_died;
     struct s_philo  *philos;
@@ -50,6 +50,7 @@ typedef struct s_philo
     t_info *info;
     pthread_mutex_t *left_fork;
     pthread_mutex_t *right_fork;
+    pthread_mutex_t *meals_mutex;
     struct s_philo  *next;
 }t_philo;
 
@@ -62,5 +63,5 @@ void append_philo(t_philo **list,t_philo *new);
 void print_error(char *s);
 void *philo_work(void *arg);
 void *monito(void *arg);
-
+int death_check(t_info *info);
 #endif

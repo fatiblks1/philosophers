@@ -4,9 +4,9 @@
 
 #include "philo.h"
 
-int ft_atoi(char *nb)
+long ft_atoi(char *nb)
 {
-    int r;
+    long r;
     int sign;
     int i;
 
