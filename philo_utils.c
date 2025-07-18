@@ -57,7 +57,9 @@ t_philo *create_philo(t_info *info,int id)
 {
     t_philo *philo;
 
-    philo = gar_coll(sizeof(t_philo),1);
+    philo = malloc(sizeof(t_philo));
+	if(!philo)
+		return(NULL);
     philo->id = id;
     philo->last_meal_time = now_time();
     philo->meals_eaten = 0;

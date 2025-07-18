@@ -63,10 +63,11 @@ int parss_philo(int c, char **v,t_info *info)
     return(1);
 }
 
-void init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
+int init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
 {
     int i;
     t_philo *tmp;
+	t_philo *new;
 
     i = 0;
     while (i < info->nb_philo)
@@ -79,6 +80,9 @@ void init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
     i = 0;
     while(i < info->nb_philo)
     {
+		new = create_philo(info,i +1);
+		if(!new)
+			return(0);
         append_philo(philos,create_philo(info,i +1));
         i++;
     }
@@ -96,6 +100,7 @@ void init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
 		tmp = tmp->next;
         i++;
     }
+	return(1);
 }
 
 void create_joid_threads(t_info *info,t_philo *philos)
@@ -139,9 +144,11 @@ int main(int argc,char **argv)
         info.someone_died = 0;
         info.start_time = now_time();
         philos = NULL;
-        forks = gar_coll(sizeof(pthread_mutex_t *) * info.nb_philo,1);
-        init_forks_philos(&info,&philos,forks);
-    
+        forks = malloc(sizeof(pthread_mutex_t ) * info.nb_philo);
+		if(!forks)
+			return(0);
+        if(!init_forks_philos(&info,&philos,forks))
+			return(0);
         if(pthread_mutex_init(&info.end_sim,NULL) != 0)
             print_error("Mutex initialization failed");
         if(pthread_mutex_init(&info.print_lock,NULL) != 0)
@@ -149,6 +156,5 @@ int main(int argc,char **argv)
         create_joid_threads(&info,philos);
         //function to destroy all mutexex
     }
-    gar_coll(0,0);
     return(0);
 }

@@ -29,7 +29,7 @@ int philo_died(t_info *info)
 		if(info->time_die < now_time() - tmp->last_meal_time)
 		{
 			pthread_mutex_lock(&info->print_lock);
-			printf("%llu %d died\n",now_time(),tmp->id);
+			printf("%llu %d died\n",now_time() - info->start_time,tmp->id);
 			pthread_mutex_unlock(&info->print_lock);
 			pthread_mutex_lock(&info->end_sim);
 			info->someone_died = 1;
