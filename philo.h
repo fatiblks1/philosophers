@@ -32,7 +32,7 @@ typedef struct s_info
     struct s_philo  *philos;
     pthread_mutex_t *forks;
     pthread_mutex_t *print_lock;
-    pthread_mutex_t death_lock;
+    pthread_mutex_t end_sim;
 }t_info;
 
 typedef struct s_allo

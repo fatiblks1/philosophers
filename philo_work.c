@@ -7,9 +7,9 @@ int death_check(t_info *info)
 {
     int death;
 
-    pthread_mutex_lock(&info->death_lock);
+    pthread_mutex_lock(&info->end_sim);
     death = info->someone_died;
-    pthread_mutex_unlock(&info->death_lock);
+    pthread_mutex_unlock(&info->end_sim);
     return(death);
 }
 
@@ -42,10 +42,10 @@ int eating(t_philo *philo)
     printf("%llu %d has taken a fork\n",now_time() - philo->info->start_time,philo->id);
     printf("%llu %d is eating\n",now_time() - philo->info->start_time,philo->id);
     pthread_mutex_unlock(&philo->info->print_lock);
-    pthread_mutex_lock(&philo->info->death_lock);
+    pthread_mutex_lock(&philo->info->end_sim);
     philo->meals_eaten++;
     philo->last_meal_time = now_time();
-    pthread_mutex_unlock(&philo->info->death_lock);
+    pthread_mutex_unlock(&philo->info->end_sim);
     tf_usleep(philo->info->time_eat);
     pthread_mutex_unlock(&philo->left_fork);
     pthread_mutex_unlock(&philo->right_fork);

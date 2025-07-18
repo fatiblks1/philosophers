@@ -87,6 +87,13 @@ void init_forks_philos(t_info *info,t_philo **philos,pthread_mutex_t *forks)
         tmp = tmp->next;
     tmp->next = *philos;
     info->philos = *philos;
+    tmp = *philos;
+    while (tmp)
+    {
+        if(pthread_mutex_init(&tmp->meals_mutex,NULL) != 0)
+            print_error("Mutex initialization failed");
+        tmp = tmp->next;
+    }
     i = 0;
     tmp = *philos;
     while(i < info->nb_philo)
@@ -141,7 +148,7 @@ int main(int argc,char **argv)
         forks = gar_coll(sizeof(pthread_mutex_t *) * info->nb_philo,1);
         init_forks_philos(info,&philos,forks);
     
-        if(pthread_mutex_init(&info->death_lock,NULL) != 0)
+        if(pthread_mutex_init(&info->end_sim,NULL) != 0)
             print_error("Mutex initialization failed");
         if(pthread_mutex_init(&info->print_lock,NULL) != 0)
             print_error("Mutex initialization failed");

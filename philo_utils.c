@@ -63,6 +63,7 @@ t_philo *create_philo(t_info *info,int id)
     philo->meals_eaten = 0;
     philo->left_fork = NULL;
     philo->right_fork = NULL;
+    philo->meals_mutex = NULL;
     philo->info = info;
     philo->next = NULL;
     return(philo);
