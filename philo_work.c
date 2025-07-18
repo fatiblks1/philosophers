@@ -18,7 +18,7 @@ void ft_usleep(int time_ms,t_info *info)
     long long s;
 
     s = now_time();
-    while (now_time - s < (long long )time_ms)
+    while (now_time() - s < (long long )time_ms)
     {
         if(death_check(info))
             break;
@@ -29,12 +29,12 @@ void ft_usleep(int time_ms,t_info *info)
 
 int eating(t_philo *philo)
 {
-    pthread_mutex_lock(&philo->left_fork);
-    pthread_mutex_lock(&philo->right_fork);
+    pthread_mutex_lock(philo->left_fork);
+    pthread_mutex_lock(philo->right_fork);
     if(death_check(philo->info))
     {
-        pthread_mutex_unlock(&philo->left_fork);
-        pthread_mutex_unlock(&philo->right_fork);
+        pthread_mutex_unlock(philo->left_fork);
+        pthread_mutex_unlock(philo->right_fork);
         return(0);
     }
     pthread_mutex_lock(&philo->info->print_lock);
@@ -42,13 +42,13 @@ int eating(t_philo *philo)
     printf("%llu %d has taken a fork\n",now_time() - philo->info->start_time,philo->id);
     printf("%llu %d is eating\n",now_time() - philo->info->start_time,philo->id);
     pthread_mutex_unlock(&philo->info->print_lock);
-    pthread_mutex_lock(&philo->info->end_sim);
+    pthread_mutex_lock(&philo->meals_mutex);
     philo->meals_eaten++;
     philo->last_meal_time = now_time();
-    pthread_mutex_unlock(&philo->info->end_sim);
-    tf_usleep(philo->info->time_eat);
-    pthread_mutex_unlock(&philo->left_fork);
-    pthread_mutex_unlock(&philo->right_fork);
+    pthread_mutex_unlock(&philo->meals_mutex);
+    ft_usleep(philo->info->time_eat,philo->info);
+    pthread_mutex_unlock(philo->left_fork);
+    pthread_mutex_unlock(philo->right_fork);
     return(1);
 }
 
@@ -75,14 +75,14 @@ void *philo_work(void *arg)
     philo = (t_philo *)arg;
     if(philo->info->nb_philo == 1)
     {
-        pthread_mutex_lock(&philo->left_fork);
+        pthread_mutex_lock(philo->left_fork);
         printf("%llu %d has taken a fork\n",now_time() - philo->info->start_time,philo->id);
         ft_usleep(philo->info->time_die,philo->info);
-        pthread_mutex_unlock(&philo->left_fork);
+        pthread_mutex_unlock(philo->left_fork);
         return(NULL);
     }
     if(philo->id % 2 == 0)
-        usleep(1000);
+        ft_usleep(1,philo->info);
     while (!death_check(philo->info))
     {
         //hilo routine here

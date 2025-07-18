@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:51:46 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/18 12:32:17 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/18 18:17:58 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,5 @@ void print_error(char *s);
 void *philo_work(void *arg);
 void *monito(void *arg);
 int death_check(t_info *info);
+void ft_usleep(int time_ms,t_info *info);
 #endif

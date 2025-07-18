@@ -23,7 +23,7 @@ long ft_atoi(char *nb)
     }
     while (nb[i] >= '0' && nb[i] <= '9')
     {
-        r = r * 10 + (r + '0');
+        r = r * 10 + (nb[i] - '0');
         i++;
     }
     return(r * sign);
@@ -49,7 +49,7 @@ long long now_time(void)
 
     if(gettimeofday(&time,NULL) == -1)
         print_error("gettimeoftheday failed");
-    r = time.tv_sec * 1000 + time.tv_sec / 1000;
+    r = time.tv_sec * 1000 + time.tv_usec / 1000;
     return(r);
 }
 
@@ -63,7 +63,7 @@ t_philo *create_philo(t_info *info,int id)
     philo->meals_eaten = 0;
     philo->left_fork = NULL;
     philo->right_fork = NULL;
-    // philo->meals_mutex = NULL;
+    pthread_mutex_init(&philo->meals_mutex,NULL);
     philo->info = info;
     philo->next = NULL;
     return(philo);
