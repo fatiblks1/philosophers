@@ -51,7 +51,6 @@ int philo_died(t_info *info)
 void *monito(void *arg)
 {
     t_info *info;
-    t_philo *tmp;
     info = (t_info *)arg;
     
 	while (1)
