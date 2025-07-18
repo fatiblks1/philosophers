@@ -21,15 +21,15 @@ int parss_args(char *arg)
 
 int check_args(int c,t_info *info)
 {
-    if(info->nb_philo <= 0)
+    if(info->nb_philo <= 0 || info->nb_philo > LONG_MAX)
         return(printf("error:invalid nb of philos\n"),0);
-    if(info->time_die < 0)
+    if(info->time_die < 0 || info->time_die > LONG_MAX)
         return( printf("error:invalid time to die\n"),0);
-    if(info->time_eat < 0)
+    if(info->time_eat < 0 || info->time_eat > LONG_MAX)
         return(printf("error:invalid time to eat\n"),0);
-    if(info->time_sleep < 0)
+    if(info->time_sleep < 0 || info->time_sleep >LONG_MAX)
         return(printf("error:invalid time to sleep\n"),0);
-    if(c == 6 && info->nb_times_eat <= 0)
+    if(c == 6 && (info->nb_times_eat <= 0 || info->nb_times_eat > LONG_MAX))
         return(printf("error:invalid nb of philos\n"),0);
     return(1);
 }
