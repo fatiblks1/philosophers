@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:51:46 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/18 19:04:18 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/18 21:49:18 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ typedef struct s_philo
 
 long ft_atoi(char *nb);
 int is_digit(char c);
-void	*gar_coll(long size, int flag);
 long long now_time(void);
 t_philo *create_philo(t_info *info,int id);
 void append_philo(t_philo **list,t_philo *new);
