@@ -56,15 +56,15 @@ int sleep_think(t_philo *philo)
 {
     if(death_check(philo->info))
         return(0);
-    pthread_mutex_lock(philo->info->print_lock);
+    pthread_mutex_lock(&philo->info->print_lock);
     printf("%llu %d is sleeping\n",now_time() - philo->info->start_time,philo->id);
-    pthread_mutex_unlock(philo->info->print_lock);
+    pthread_mutex_unlock(&philo->info->print_lock);
     ft_usleep(philo->info->time_sleep,philo->info);
     if(death_check(philo->info))
         return(0);
-    pthread_mutex_lock(philo->info->print_lock);
+    pthread_mutex_lock(&philo->info->print_lock);
     printf("%llu %d is thinking\n",now_time() - philo->info->start_time,philo->id);
-    pthread_mutex_unlock(philo->info->print_lock);
+    pthread_mutex_unlock(&philo->info->print_lock);
     return(1);
 }
 

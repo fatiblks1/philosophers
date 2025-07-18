@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:51:46 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/14 17:49:31 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/18 12:32:17 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ typedef struct s_info
     int someone_died;
     struct s_philo  *philos;
     pthread_mutex_t *forks;
-    pthread_mutex_t *print_lock;
+    pthread_mutex_t print_lock;
     pthread_mutex_t end_sim;
 }t_info;
 
@@ -50,11 +50,11 @@ typedef struct s_philo
     t_info *info;
     pthread_mutex_t *left_fork;
     pthread_mutex_t *right_fork;
-    pthread_mutex_t *meals_mutex;
+    pthread_mutex_t meals_mutex;
     struct s_philo  *next;
 }t_philo;
 
-int ft_atoi(char *nb);
+long ft_atoi(char *nb);
 int is_digit(char c);
 void	*gar_coll(int size, int flag);
 long long now_time(void);
