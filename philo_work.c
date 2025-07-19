@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 18:01:35 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 19:22:20 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,12 @@ int	death_check(t_info *info)
 void	ft_usleep(int time_ms, t_info *info)
 {
 	long long	s;
+
 	s = now_time();
 	while (now_time() - s < (long long)time_ms)
 	{
-		if(death_check(info))
-			break;
+		if (death_check(info))
+			break ;
 		usleep(500);
 	}
 	return ;
@@ -46,15 +47,15 @@ int	eating(t_philo *philo)
 		return (0);
 	}
 	pthread_mutex_lock(&philo->info->print_lock);
-	if (!death_check(philo->info))
-	{
+	// if (!death_check(philo->info))
+	// {
 		printf("%llu %d has taken a fork\n", now_time()
 			- philo->info->start_time, philo->id);
 		printf("%llu %d has taken a fork\n", now_time()
 			- philo->info->start_time, philo->id);
 		printf("%llu %d is eating\n", now_time() - philo->info->start_time,
 			philo->id);
-	}
+	// }
 	pthread_mutex_unlock(&philo->info->print_lock);
 	pthread_mutex_lock(&philo->meals_mutex);
 	philo->meals_eaten++;
@@ -73,7 +74,7 @@ int	sleep_think(t_philo *philo)
 	pthread_mutex_lock(&philo->info->print_lock);
 	if (!death_check(philo->info))
 		printf("%llu %d is sleeping\n", now_time() - philo->info->start_time,
-		philo->id);
+			philo->id);
 	pthread_mutex_unlock(&philo->info->print_lock);
 	ft_usleep(philo->info->time_sleep, philo->info);
 	if (death_check(philo->info))

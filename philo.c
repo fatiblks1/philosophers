@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 17:59:04 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 20:34:39 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,11 @@ int	init_forks_philos(t_info *info, t_philo *philos, pthread_mutex_t *forks)
 	while (i < info->nb_philo)
 	{
 		if (pthread_mutex_init(&forks[i], NULL) != 0)
-			return (0);
+		{
+			while(--i >=0 )
+				pthread_mutex_destroy(&forks[i]);
+			return(0);
+		}
 		i++;
 	}
 	info->forks = forks;
@@ -95,14 +99,18 @@ int	init_forks_philos(t_info *info, t_philo *philos, pthread_mutex_t *forks)
 		philos[i].meals_eaten = 0;
 		philos[i].last_meal_time = now_time();
 		if (pthread_mutex_init(&philos[i].meals_mutex, NULL) != 0)
-			return (0);
+		{
+			while(--i >= 0)
+				pthread_mutex_destroy(&philos[i].meals_mutex);
+			return(0);
+		}
 		i++;
 	}
 	info->philos = philos;
 	return (1);
 }
 
-int	create_joid_threads(t_info *info, t_philo *philos)
+int	create_join_threads(t_info *info, t_philo *philos)
 {
 	pthread_t	monitor;
 	int			i;
@@ -164,35 +172,44 @@ int	main(int argc, char **argv)
 
 	if (!parss_philo(argc, argv, &info))
 		return (0);
-	else if (parss_philo(argc, argv, &info))
+	info.someone_died = 0;
+	info.start_time = now_time();
+	philos = malloc(sizeof(t_philo) * info.nb_philo);
+	if (!philos)
+		return (0);
+	info.philos = philos;
+	forks = malloc(sizeof(pthread_mutex_t) * info.nb_philo);
+	if (!forks)
 	{
-		info.someone_died = 0;
-		info.start_time = now_time();
-		philos = malloc(sizeof(t_philo) * info.nb_philo);
-		if (!philos)
-			return (0);
-		info.philos = philos;
-		forks = malloc(sizeof(pthread_mutex_t) * info.nb_philo);
-		if (!forks)
-			return (0);
-		if (!init_forks_philos(&info, philos, forks))
-		{
-			if(!clean_philo(philos, forks, &info))
-				return(0);
-			return(0);
-		}
-		if (pthread_mutex_init(&info.end_sim, NULL) != 0)
-			return (0);
-		if (pthread_mutex_init(&info.print_lock, NULL) != 0)
-			return (0);
-		if (!create_joid_threads(&info, philos))
-		{
-			if(!clean_philo(philos, forks, &info))
-				return(0);
-			return(0);
-		}
+		free(philos);
+		return (0);
+	}
+	if (pthread_mutex_init(&info.end_sim, NULL) != 0)
+	{
+		free(philos);
+		free(forks);
+		return (0);
+	}
+	if (pthread_mutex_init(&info.print_lock, NULL) != 0)
+	{
+		free(philos);
+		free(forks);
+		pthread_mutex_destroy(&info.end_sim);
+		return (0);
+	}
+	if (!init_forks_philos(&info, philos, forks))
+	{
 		if (!clean_philo(philos, forks, &info))
 			return (0);
+		return (0);
 	}
+	if (!create_join_threads(&info, philos))
+	{
+		if (!clean_philo(philos, forks, &info))
+			return (0);
+		return (0);
+	}
+	if (!clean_philo(philos, forks, &info))
+		return (0);
 	return (0);
 }

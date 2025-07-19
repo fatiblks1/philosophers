@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 17:16:43 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 18:17:05 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,15 @@ int	check_all_full(t_info *info, int all_k)
 	return (0);
 }
 
-void died_confirm(t_info *info,t_philo philo)
+void	died_confirm(t_info *info, t_philo philo)
 {
 	pthread_mutex_lock(&info->print_lock);
-	printf("%llu %d died\n", now_time() - info->start_time,
-			philo.id);
+	printf("%llu %d died\n", now_time() - info->start_time, philo.id);
 	pthread_mutex_lock(&info->end_sim);
 	info->someone_died = 1;
 	pthread_mutex_unlock(&info->end_sim);
 	pthread_mutex_unlock(&info->print_lock);
-	return;
+	return ;
 }
 
 int	philo_died(t_info *info)
@@ -50,7 +49,7 @@ int	philo_died(t_info *info)
 		pthread_mutex_lock(&philos[i].meals_mutex);
 		if (info->time_die <= now_time() - philos[i].last_meal_time)
 		{
-			died_confirm(info,philos[i]);
+			died_confirm(info, philos[i]);
 			pthread_mutex_unlock(&philos[i].meals_mutex);
 			return (0);
 		}
