@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 13:15:53 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:31:02 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ int	philo_died(t_info *info)
 		if (info->time_die < now_time() - philos[i].last_meal_time)
 		{
 			pthread_mutex_lock(&info->print_lock);
-			printf("%llu %d died\n", now_time() - info->start_time, philos[i].id);
+			printf("%llu %d died\n", now_time() - info->start_time,
+				philos[i].id);
 			pthread_mutex_unlock(&info->print_lock);
 			pthread_mutex_lock(&info->end_sim);
 			info->someone_died = 1;
@@ -47,7 +48,8 @@ int	philo_died(t_info *info)
 			pthread_mutex_unlock(&philos[i].meals_mutex);
 			return (0);
 		}
-		if (info->nb_times_eat != -1 && info->nb_times_eat <= philos[i].meals_eaten)
+		if (info->nb_times_eat != -1
+			&& info->nb_times_eat <= philos[i].meals_eaten)
 			all_k++;
 		pthread_mutex_unlock(&philos[i].meals_mutex);
 		i++;
