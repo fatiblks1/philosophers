@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 15:33:31 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 18:01:35 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,11 @@ int	death_check(t_info *info)
 void	ft_usleep(int time_ms, t_info *info)
 {
 	long long	s;
-
 	s = now_time();
-	while (now_time() - s < (long long)time_ms && !death_check(info))
+	while (now_time() - s < (long long)time_ms)
 	{
+		if(death_check(info))
+			break;
 		usleep(500);
 	}
 	return ;
@@ -47,6 +48,8 @@ int	eating(t_philo *philo)
 	pthread_mutex_lock(&philo->info->print_lock);
 	if (!death_check(philo->info))
 	{
+		printf("%llu %d has taken a fork\n", now_time()
+			- philo->info->start_time, philo->id);
 		printf("%llu %d has taken a fork\n", now_time()
 			- philo->info->start_time, philo->id);
 		printf("%llu %d is eating\n", now_time() - philo->info->start_time,
@@ -68,7 +71,8 @@ int	sleep_think(t_philo *philo)
 	if (death_check(philo->info))
 		return (0);
 	pthread_mutex_lock(&philo->info->print_lock);
-	printf("%llu %d is sleeping\n", now_time() - philo->info->start_time,
+	if (!death_check(philo->info))
+		printf("%llu %d is sleeping\n", now_time() - philo->info->start_time,
 		philo->id);
 	pthread_mutex_unlock(&philo->info->print_lock);
 	ft_usleep(philo->info->time_sleep, philo->info);
@@ -82,6 +86,20 @@ int	sleep_think(t_philo *philo)
 	return (1);
 }
 
+void	sim_one_philo(t_philo *philo)
+{
+	pthread_mutex_lock(philo->left_fork);
+	pthread_mutex_lock(&philo->info->print_lock);
+	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
+		philo->id);
+	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
+		philo->id);
+	pthread_mutex_unlock(&philo->info->print_lock);
+	ft_usleep(philo->info->time_die, philo->info);
+	pthread_mutex_unlock(philo->left_fork);
+	return ;
+}
+
 void	*philo_work(void *arg)
 {
 	t_philo	*philo;
@@ -89,22 +107,13 @@ void	*philo_work(void *arg)
 	philo = (t_philo *)arg;
 	if (philo->info->nb_philo == 1)
 	{
-		pthread_mutex_lock(philo->left_fork);
-		pthread_mutex_lock(&philo->info->print_lock);
-		printf("%llu %d has taken a fork\n", now_time()
-			- philo->info->start_time, philo->id);
-		printf("%llu %d has taken a fork\n", now_time()
-			- philo->info->start_time, philo->id);
-		pthread_mutex_unlock(&philo->info->print_lock);
-		ft_usleep(philo->info->time_die, philo->info);
-		pthread_mutex_unlock(philo->left_fork);
+		sim_one_philo(philo);
 		return (NULL);
 	}
 	if (philo->id % 2 == 0)
 		ft_usleep(1, philo->info);
 	while (!death_check(philo->info))
 	{
-		// hilo routine here
 		if (!eating(philo))
 			break ;
 		if (!sleep_think(philo))

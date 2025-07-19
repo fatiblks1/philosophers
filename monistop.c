@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 15:31:02 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/19 17:16:43 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,18 @@ int	check_all_full(t_info *info, int all_k)
 	return (0);
 }
 
+void died_confirm(t_info *info,t_philo philo)
+{
+	pthread_mutex_lock(&info->print_lock);
+	printf("%llu %d died\n", now_time() - info->start_time,
+			philo.id);
+	pthread_mutex_lock(&info->end_sim);
+	info->someone_died = 1;
+	pthread_mutex_unlock(&info->end_sim);
+	pthread_mutex_unlock(&info->print_lock);
+	return;
+}
+
 int	philo_died(t_info *info)
 {
 	int		i;
@@ -36,15 +48,9 @@ int	philo_died(t_info *info)
 	while (i < info->nb_philo)
 	{
 		pthread_mutex_lock(&philos[i].meals_mutex);
-		if (info->time_die < now_time() - philos[i].last_meal_time)
+		if (info->time_die <= now_time() - philos[i].last_meal_time)
 		{
-			pthread_mutex_lock(&info->print_lock);
-			printf("%llu %d died\n", now_time() - info->start_time,
-				philos[i].id);
-			pthread_mutex_unlock(&info->print_lock);
-			pthread_mutex_lock(&info->end_sim);
-			info->someone_died = 1;
-			pthread_mutex_unlock(&info->end_sim);
+			died_confirm(info,philos[i]);
 			pthread_mutex_unlock(&philos[i].meals_mutex);
 			return (0);
 		}
@@ -68,6 +74,6 @@ void	*monito(void *arg)
 	{
 		if (!philo_died(info))
 			return (NULL);
-		usleep(1000);
+		usleep(500);
 	}
 }
