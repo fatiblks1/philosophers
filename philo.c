@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/20 13:35:06 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/20 15:25:52 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,6 @@ int	parss_philo(int c, char **v, t_info *info)
 int	init_forks_philos(t_info *info, t_philo *philos, pthread_mutex_t *forks)
 {
 	int	i;
-	int j;
 	
 	i = 0;
 	while (i < info->nb_philo)
@@ -103,11 +102,11 @@ int	init_forks_philos(t_info *info, t_philo *philos, pthread_mutex_t *forks)
 		{
 			while(--i >= 0)
 				pthread_mutex_destroy(&philos[i].meals_mutex);
-			j = 0;
-			while(j < info->nb_philo)
+			i = 0;
+			while(i < info->nb_philo)
 			{
-				pthread_mutex_destroy(&forks[j]);
-				j++;
+				pthread_mutex_destroy(&forks[i]);
+				i++;
 			}
 			return(0);
 		}
