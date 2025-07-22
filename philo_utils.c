@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:35 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 13:37:19 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 13:21:18 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,35 +54,28 @@ long long	now_time(void)
 	return (r);
 }
 
-// t_philo	*create_philo(t_info *info, int id)
-// {
-// 	t_philo	*philo;
+int	init_philo(t_info *info, int i, t_philo *philo, pthread_mutex_t *fork)
+{
+	philo->id = i + 1;
+	philo->info = info;
+	philo->left_fork = &fork[i];
+	philo->right_fork = &fork[(i + 1) % info->nb_philo];
+	philo->meals_eaten = 0;
+	philo->last_meal_time = now_time();
+	if (pthread_mutex_init(&philo->meals_mutex, NULL) != 0)
+		return (0);
+	return (1);
+}
 
-// 	philo = malloc(sizeof(t_philo));
-// 	if (!philo)
-// 		return (NULL);
-// 	philo->id = id;
-// 	philo->last_meal_time = now_time();
-// 	philo->meals_eaten = 0;
-// 	philo->left_fork = NULL;
-// 	philo->right_fork = NULL;
-// 	pthread_mutex_init(&philo->meals_mutex, NULL);
-// 	philo->info = info;
-// 	philo->next = NULL;
-// 	return (philo);
-// }
-
-// void	append_philo(t_philo **list, t_philo *new)
-// {
-// 	t_philo	*tmp;
-
-// 	if (!*list)
-// 	{
-// 		*list = new;
-// 		return ;
-// 	}
-// 	tmp = *list;
-// 	while (tmp->next)
-// 		tmp = tmp->next;
-// 	tmp->next = new;
-// }
+void	destroy_all(pthread_mutex_t *forks, int i, t_philo *philos,
+		t_info *info)
+{
+	while (--i >= 0)
+		pthread_mutex_destroy(&philos[i].meals_mutex);
+	i = 0;
+	while (i < info->nb_philo)
+	{
+		pthread_mutex_destroy(&forks[i]);
+		i++;
+	}
+}

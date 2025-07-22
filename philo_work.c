@@ -6,21 +6,11 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 12:17:31 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 13:25:16 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-int	death_check(t_info *info)
-{
-	int	death;
-
-	pthread_mutex_lock(&info->end_sim);
-	death = info->someone_died;
-	pthread_mutex_unlock(&info->end_sim);
-	return (death);
-}
 
 void	ft_usleep(int time_ms, t_info *info)
 {
