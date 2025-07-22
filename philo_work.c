@@ -49,12 +49,12 @@ int	eating(t_philo *philo)
 	pthread_mutex_lock(&philo->info->print_lock);
 	// if (!death_check(philo->info))
 	// {
-		printf("%llu %d has taken a fork\n", now_time()
-			- philo->info->start_time, philo->id);
-		printf("%llu %d has taken a fork\n", now_time()
-			- philo->info->start_time, philo->id);
-		printf("%llu %d is eating\n", now_time() - philo->info->start_time,
-			philo->id);
+	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
+		philo->id);
+	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
+		philo->id);
+	printf("%llu %d is eating\n", now_time() - philo->info->start_time,
+		philo->id);
 	// }
 	pthread_mutex_unlock(&philo->info->print_lock);
 	pthread_mutex_lock(&philo->meals_mutex);
