@@ -6,24 +6,23 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 14:37:14 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 15:46:28 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	ft_usleep(int time_ms, t_info *info)
+void	eating_message(t_philo *philo)
 {
-	long long	s;
-
-	s = now_time();
-	while (now_time() - s < (long long)time_ms)
-	{
-		if (death_check(info))
-			break ;
-		usleep(500);
-	}
-	return ;
+	if (!death_check(philo->info))
+		printf("%llu %d has taken a fork\n", now_time()
+			- philo->info->start_time, philo->id);
+	if (!death_check(philo->info))
+		printf("%llu %d has taken a fork\n", now_time()
+			- philo->info->start_time, philo->id);
+	if (!death_check(philo->info))
+		printf("%llu %d is eating\n", now_time() - philo->info->start_time,
+			philo->id);
 }
 
 int	eating(t_philo *philo)
@@ -39,15 +38,7 @@ int	eating(t_philo *philo)
 	if (!death_check(philo->info))
 	{
 		pthread_mutex_lock(&philo->info->print_lock);
-		if (!death_check(philo->info))
-			printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
-				philo->id);
-		if (!death_check(philo->info))
-			printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
-				philo->id);
-		if (!death_check(philo->info))
-			printf("%llu %d is eating\n", now_time() - philo->info->start_time,
-				philo->id);
+		eating_message(philo);
 		pthread_mutex_unlock(&philo->info->print_lock);
 		pthread_mutex_lock(&philo->meals_mutex);
 		philo->meals_eaten++;
@@ -110,7 +101,6 @@ void	*philo_work(void *arg)
 			break ;
 		if (!sleep_think(philo))
 			break ;
-		// ft_usleep(10,philo->info);
 	}
 	return (NULL);
 }

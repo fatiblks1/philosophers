@@ -6,11 +6,25 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 18:17:05 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 15:46:46 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+void	ft_usleep(int time_ms, t_info *info)
+{
+	long long	s;
+
+	s = now_time();
+	while (now_time() - s < (long long)time_ms)
+	{
+		if (death_check(info))
+			break ;
+		usleep(500);
+	}
+	return ;
+}
 
 int	check_all_full(t_info *info, int all_k)
 {
@@ -47,7 +61,7 @@ int	philo_died(t_info *info)
 	while (i < info->nb_philo)
 	{
 		pthread_mutex_lock(&philos[i].meals_mutex);
-		if (info->time_die <= now_time() - philos[i].last_meal_time)
+		if (info->time_die + 5 <= now_time() - philos[i].last_meal_time)
 		{
 			died_confirm(info, philos[i]);
 			pthread_mutex_unlock(&philos[i].meals_mutex);
@@ -73,6 +87,6 @@ void	*monito(void *arg)
 	{
 		if (!philo_died(info))
 			return (NULL);
-		usleep(500);
+		usleep(100);
 	}
 }
