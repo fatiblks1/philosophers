@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/19 19:22:20 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 12:17:31 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,15 +47,12 @@ int	eating(t_philo *philo)
 		return (0);
 	}
 	pthread_mutex_lock(&philo->info->print_lock);
-	// if (!death_check(philo->info))
-	// {
 	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
 		philo->id);
 	printf("%llu %d has taken a fork\n", now_time() - philo->info->start_time,
 		philo->id);
 	printf("%llu %d is eating\n", now_time() - philo->info->start_time,
 		philo->id);
-	// }
 	pthread_mutex_unlock(&philo->info->print_lock);
 	pthread_mutex_lock(&philo->meals_mutex);
 	philo->meals_eaten++;
