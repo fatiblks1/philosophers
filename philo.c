@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 13:25:31 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/22 14:15:53 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,11 @@ int	create_join_threads(t_info *info, t_philo *philos)
 	return (1);
 }
 
+// void f()
+// {
+// 	system("leaks philo");
+// }
+
 int	main(int argc, char **argv)
 {
 	t_info			info;
@@ -132,5 +137,6 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	clean_philo(philos, forks, &info);
+	// atexit(f);
 	return (0);
 }
