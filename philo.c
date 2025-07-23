@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 15:30:17 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 10:06:34 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	check_args(int c, t_info *info)
 {
-	if (info->nb_philo <= 0 || info->nb_philo > LONG_MAX)
+	if (info->nb_philo <= 0 || info->nb_philo > 200)
 		return (printf("error:invalid nb of philos\n"), 0);
 	if (info->time_die < 0 || info->time_die > LONG_MAX)
 		return (printf("error:invalid time to die\n"), 0);
