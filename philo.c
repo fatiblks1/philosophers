@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/23 18:33:20 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 21:29:10 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ int	check_args(int c, t_info *info)
 {
 	if (info->nb_philo <= 0 || info->nb_philo > 200)
 		return (printf("error:invalid nb of philos\n"), 0);
-	if (info->time_die < 0 || info->time_die > LONG_MAX)
+	if (info->time_die < 0)
 		return (printf("error:invalid time to die\n"), 0);
-	if (info->time_eat < 0 || info->time_eat > LONG_MAX)
+	if (info->time_eat < 0)
 		return (printf("error:invalid time to eat\n"), 0);
-	if (info->time_sleep < 0 || info->time_sleep > LONG_MAX)
+	if (info->time_sleep < 0 )
 		return (printf("error:invalid time to sleep\n"), 0);
-	if (c == 6 && (info->nb_times_eat <= 0 || info->nb_times_eat > LONG_MAX))
+	if (c == 6 && info->nb_times_eat <= 0)
 		return (printf("error:invalid nb of meals\n"), 0);
 	return (1);
 }
