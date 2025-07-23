@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 18:51:46 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 13:46:48 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 16:33:21 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ long long			now_time(void);
 int					parss_args(char *arg);
 void				*philo_work(void *arg);
 void				*monito(void *arg);
+void				died_confirm(t_info *info, t_philo philo);
+void				join_threads(t_philo *philos, int i);
 int					death_check(t_info *info);
 void				ft_usleep(int time_ms, t_info *info);
 int					init_forks_philos(t_info *info, t_philo *philos,

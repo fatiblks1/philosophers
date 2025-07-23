@@ -1,7 +1,7 @@
 
 FLAGS = -Wall -Wextra -Werror
 CC = cc
-SRC = philo.c monistop.c philo_utils.c philo_utils2.c philo_work.c
+SRC = philo.c monistop.c philo_utils.c philo_utils2.c philo_utils3.c philo_work.c
 NAME = philo
 OBJ = $(SRC:.c=.o)
 RM = rm -f

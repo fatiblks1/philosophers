@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/23 10:06:34 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 15:55:29 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,20 +95,20 @@ int	create_join_threads(t_info *info, t_philo *philos)
 	{
 		if (pthread_create(&philos[i].thread, NULL, philo_work,
 				&philos[i]) != 0)
-			return (0);
+			return (join_threads(philos, i), 0);
 		i++;
 	}
 	if (pthread_create(&monitor, NULL, monito, info) != 0)
+	{
+		i = 0;
+		while (i < info->nb_philo)
+			pthread_join(philos[i++].thread, NULL);
 		return (0);
-	if (pthread_join(monitor, NULL) != 0)
-		return (0);
+	}
 	i = 0;
 	while (i < info->nb_philo)
-	{
-		if (pthread_join(philos[i].thread, NULL) != 0)
-			return (0);
-		i++;
-	}
+		pthread_join(philos[i++].thread, NULL);
+	pthread_join(monitor, NULL);
 	return (1);
 }
 
