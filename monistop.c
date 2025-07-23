@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/23 16:35:46 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 18:29:37 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ int	philo_died(t_info *info)
 	while (i < info->nb_philo)
 	{
 		pthread_mutex_lock(&philos[i].meals_mutex);
-		if (info->time_die <= now_time() - philos[i].last_meal_time)
+		if (info->time_die < now_time() - philos[i].last_meal_time)
 		{
 			died_confirm(info, philos[i]);
 			pthread_mutex_unlock(&philos[i].meals_mutex);

@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 12:05:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/23 16:35:33 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 19:06:01 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,12 @@ int	eating(t_philo *philo)
 		eating_message(philo);
 		pthread_mutex_unlock(&philo->info->print_lock);
 		pthread_mutex_lock(&philo->meals_mutex);
-		philo->meals_eaten++;
 		philo->last_meal_time = now_time();
 		pthread_mutex_unlock(&philo->meals_mutex);
 		ft_usleep(philo->info->time_eat, philo->info);
+		pthread_mutex_lock(&philo->meals_mutex);
+		philo->meals_eaten++;
+		pthread_mutex_unlock(&philo->meals_mutex);
 		pthread_mutex_unlock(philo->left_fork);
 		pthread_mutex_unlock(philo->right_fork);
 	}

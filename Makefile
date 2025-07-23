@@ -1,5 +1,5 @@
 
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -fsanitize=thread
 CC = cc
 SRC = philo.c monistop.c philo_utils.c philo_utils2.c philo_utils3.c philo_work.c
 NAME = philo
