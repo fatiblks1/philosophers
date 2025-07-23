@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 13:21:35 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/07/22 13:32:45 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/07/23 21:21:56 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,18 @@ int	parss_args(char *arg)
 	int	i;
 
 	i = 0;
+	while(arg[i] && (arg[i] == ' ' || arg[i] == '\t'))
+		i++;
 	if (arg[i] && (arg[i] == '-' || arg[i] == '+'))
 		i++;
-	while (arg[i])
-	{
-		if (is_digit(arg[i]))
-			i++;
-		else
-			return (0);
-	}
+	if(!is_digit(arg[i]))
+		return(0);
+	while(is_digit(arg[i]))
+		i++;
+	while(arg[i] && (arg[i] == ' ' || arg[i] == '\t'))
+		i++;
+	if(arg[i] != '\0')
+		return(0);
 	return (1);
 }
 
